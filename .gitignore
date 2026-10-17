@@ -2,3 +2,5 @@ node_modules/
 .DS_Store
 *.log
 wp-config.php
+__pycache__/
+*.zip
