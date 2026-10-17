@@ -1,0 +1,19 @@
+{
+  "action": "snapshot_site_kit_adsense",
+  "before": {
+    "ownerID": 1,
+    "accountID": "pub-8969871609043269",
+    "autoAdsDisabled": [],
+    "clientID": "ca-pub-8969871609043269",
+    "accountStatus": "client-getting-ready",
+    "siteStatus": "",
+    "accountSetupComplete": false,
+    "siteSetupComplete": false,
+    "useSnippet": true,
+    "webStoriesAdUnit": "",
+    "setupCompletedTimestamp": null,
+    "useAdBlockingRecoverySnippet": false,
+    "useAdBlockingRecoveryErrorSnippet": false,
+    "adBlockingRecoverySetupStatus": ""
+  }
+}

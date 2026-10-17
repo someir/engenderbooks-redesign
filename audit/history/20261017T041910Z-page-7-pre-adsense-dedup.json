@@ -1,0 +1,37 @@
+{
+  "action": "snapshot_snippet",
+  "snippet_id": 7,
+  "timestamp": "2026-10-17T04:19:10.918574+00:00",
+  "before": {
+    "id": 7,
+    "name": "EngenderBooks single AdSense script",
+    "desc": "Keep a single async AdSense script and drop AMP auto-ads duplicates.",
+    "code": "add_action( 'init', function () {\n\tif ( is_admin() || get_option( 'eb_adsense_cache_purged_v1' ) ) {\n\t\treturn;\n\t}\n\tdo_action( 'litespeed_purge_all' );\n\tupdate_option( 'eb_adsense_cache_purged_v1', 1, false );\n}, 1 );\n\nadd_action( 'template_redirect', function () {\n\tif ( is_admin() || wp_doing_ajax() || ( function_exists( 'wp_is_json_request' ) && wp_is_json_request() ) ) {\n\t\treturn;\n\t}\n\tob_start( function ( $html ) {\n\t\tif ( ! is_string( $html ) || $html === '' ) {\n\t\t\treturn $html;\n\t\t}\n\t\t$has_adsense = ( false !== strpos( $html, 'adsbygoogle.js' ) );\n\t\tif ( $has_adsense ) {\n\t\t\t$html = preg_replace( '#<script[^>]*src=[\"\\'][^\"\\']*amp-auto-ads[^\"\\']*[\"\\'][^>]*>\\s*</script>#i', '', $html );\n\t\t\t$html = preg_replace( '#<amp-auto-ads\\b[^>]*>.*?</amp-auto-ads>#is', '', $html );\n\t\t}\n\t\t$count = 0;\n\t\t$html  = preg_replace_callback(\n\t\t\t'#<script[^>]*src=[\"\\'][^\"\\']*pagead2\\.googlesyndication\\.com/pagead/js/adsbygoogle\\.js[^\"\\']*[\"\\'][^>]*>\\s*</script>#i',\n\t\t\tfunction ( $matches ) use ( &$count ) {\n\t\t\t\t$count++;\n\t\t\t\tif ( 1 === $count ) {\n\t\t\t\t\treturn '<script async src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8969871609043269\" crossorigin=\"anonymous\"></script>';\n\t\t\t\t}\n\t\t\t\treturn '';\n\t\t\t},\n\t\t\t$html\n\t\t);\n\t\treturn $html;\n\t} );\n}, 0 );",
+    "tags": [
+      "adsense",
+      "performance"
+    ],
+    "scope": "front-end",
+    "condition_id": 0,
+    "active": true,
+    "trashed": false,
+    "locked": false,
+    "priority": 1,
+    "network": false,
+    "shared_network": false,
+    "modified": "2026-10-14T21:59:32+00:00",
+    "last_active": "0",
+    "code_error": null,
+    "code_error_trace": null,
+    "created_by": {
+      "id": 1,
+      "display_name": "EB Admin",
+      "avatar_url": "https://secure.gravatar.com/avatar/4fa36dc7fa46cf70cf318ceece59f6bab9de3360783bb8f09a7d9099bfed90d3?s=32&d=wavatar&r=g"
+    },
+    "updated_by": {
+      "id": 1,
+      "display_name": "EB Admin",
+      "avatar_url": "https://secure.gravatar.com/avatar/4fa36dc7fa46cf70cf318ceece59f6bab9de3360783bb8f09a7d9099bfed90d3?s=32&d=wavatar&r=g"
+    }
+  }
+}
