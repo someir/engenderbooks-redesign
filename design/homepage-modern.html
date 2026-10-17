@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EngenderBooks — Bring Your Book to Life</title>
+  <meta name="description" content="Professional publishing for engineers and technical authors. Editing, formatting, and marketing from EngenderBooks, led by Saleh Omeir, PMP, PMI-RMP.">
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap");
+
+    :root {
+      --navy: #0b1f3a;
+      --navy-deep: #071527;
+      --navy-mid: #16325a;
+      --cream: #f6f0e4;
+      --cream-dark: #ebe3d2;
+      --ink: #1c2430;
+      --muted: #5c6570;
+      --gold: #c4a265;
+      --gold-bright: #d9b56e;
+      --gold-deep: #9a7b3c;
+      --white: #fffcf7;
+      --shadow: 0 18px 40px rgba(11, 31, 58, 0.14);
+      --radius: 18px;
+      --nav-h: 4.25rem;
+      --serif: "Cormorant Garamond", "Palatino Linotype", Palatino, "Times New Roman", serif;
+      --sans: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { animation: none !important; transition: none !important; }
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: var(--sans);
+      font-size: 1.05rem;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: var(--navy-mid); }
+    a:hover { color: var(--gold-deep); }
+
+    .skip {
+      position: absolute;
+      left: 0.75rem;
+      top: -3rem;
+      z-index: 100;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 0.5rem 0.9rem;
+      font-weight: 600;
+    }
+    .skip:focus { top: 0.75rem; }
+
+    .wrap {
+      width: min(1120px, calc(100% - 2rem));
+      margin-inline: auto;
+    }
+
+    .eyebrow {
+      margin: 0 0 0.65rem;
+      color: var(--gold-deep);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--serif);
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+
+    h1 { font-size: clamp(2.4rem, 7vw, 4.6rem); margin: 0 0 0.7rem; }
+    h2 { font-size: clamp(1.85rem, 4vw, 2.7rem); margin: 0 0 0.55rem; }
+    h3 { font-size: 1.35rem; margin: 0 0 0.4rem; }
+
+    .lede {
+      margin: 0 auto 1.6rem;
+      max-width: 40rem;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 3rem;
+      padding: 0.75rem 1.35rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-family: var(--sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+    }
+    .btn-gold:hover { background: var(--gold-bright); color: var(--navy); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--cream);
+      border-color: rgba(246, 240, 228, 0.45);
+    }
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+    .btn-navy {
+      background: var(--navy);
+      color: var(--cream);
+    }
+    .btn-navy:hover { background: var(--navy-mid); color: var(--white); }
+    .btn-outline {
+      background: transparent;
+      color: var(--navy);
+      border-color: rgba(11, 31, 58, 0.18);
+    }
+    .btn-outline:hover { border-color: var(--gold-deep); color: var(--gold-deep); }
+    .btn-block { width: 100%; }
+
+    /* Sticky navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      min-height: var(--nav-h);
+      background: rgba(11, 31, 58, 0.94);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(196, 162, 101, 0.28);
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: var(--nav-h);
+      gap: 1rem;
+    }
+    .logo {
+      display: flex;
+      align-items: baseline;
+      gap: 0.45rem;
+      color: var(--cream);
+      text-decoration: none;
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      font-weight: 600;
+    }
+    .logo span {
+      color: var(--gold);
+      font-size: 0.68rem;
+      font-family: var(--sans);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    #nav-toggle { position: absolute; opacity: 0; pointer-events: none; }
+    .nav-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.6rem;
+      height: 2.6rem;
+      border: 1px solid rgba(246, 240, 228, 0.25);
+      border-radius: 0.55rem;
+      cursor: pointer;
+    }
+    .nav-toggle span,
+    .nav-toggle span::before,
+    .nav-toggle span::after {
+      display: block;
+      width: 1.05rem;
+      height: 2px;
+      background: var(--cream);
+      position: relative;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .nav-toggle span::before,
+    .nav-toggle span::after {
+      content: "";
+      position: absolute;
+      left: 0;
+    }
+    .nav-toggle span::before { top: -6px; }
+    .nav-toggle span::after { top: 6px; }
+
+    .nav-links {
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: var(--nav-h);
+      z-index: 81;
+      flex-direction: column;
+      gap: 0.15rem;
+      padding: 0.75rem 1rem 1.1rem;
+      background: var(--navy-deep);
+      border-bottom: 1px solid rgba(196, 162, 101, 0.25);
+    }
+    .nav-links a {
+      color: var(--cream);
+      text-decoration: none;
+      padding: 0.7rem 0.55rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--gold-bright); }
+    #nav-toggle:checked ~ .nav-links {
+      display: flex;
+      min-height: calc(100dvh - var(--nav-h));
+      box-shadow: 0 24px 40px rgba(0, 0, 0, 0.35);
+    }
+    #nav-toggle:checked + .nav-toggle span { background: transparent; }
+    #nav-toggle:checked + .nav-toggle span::before { top: 0; transform: rotate(45deg); }
+    #nav-toggle:checked + .nav-toggle span::after { top: 0; transform: rotate(-45deg); }
+    .nav-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(1200px 420px at 85% -10%, rgba(196, 162, 101, 0.18), transparent 55%),
+        linear-gradient(165deg, var(--navy-deep) 0%, var(--navy) 48%, var(--navy-mid) 100%);
+      color: var(--cream);
+      padding: 3.4rem 0 4.2rem;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 64px;
+      background: linear-gradient(to bottom, transparent, var(--cream));
+    }
+    .hero-grid {
+      display: grid;
+      gap: 2.4rem;
+      position: relative;
+      z-index: 1;
+    }
+    .hero h1 { color: var(--cream); }
+    .hero .eyebrow { color: var(--gold-bright); }
+    .hero p.sub {
+      margin: 0 0 1.6rem;
+      max-width: 36rem;
+      color: rgba(246, 240, 228, 0.82);
+      font-size: 1.12rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .hero-note {
+      margin: 1.35rem 0 0;
+      color: rgba(246, 240, 228, 0.62);
+      font-size: 0.88rem;
+    }
+    .hero-stage {
+      display: none;
+      justify-content: center;
+      align-items: flex-end;
+      min-height: 280px;
+      margin-top: 0.5rem;
+      perspective: 900px;
+    }
+    .book-stack {
+      position: relative;
+      width: min(100%, 300px);
+      height: 280px;
+    }
+    .cover-card {
+      position: absolute;
+      width: 158px;
+      height: 230px;
+      padding: 1.15rem 0.95rem;
+      border-radius: 4px 10px 10px 4px;
+      box-shadow: var(--shadow);
+      color: var(--cream);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform-origin: left center;
+    }
+    .cover-card small {
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 0.62rem;
+      color: var(--gold-bright);
+    }
+    .cover-card strong {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      line-height: 1.2;
+    }
+    .cover-one {
+      left: 18px;
+      bottom: 12px;
+      background: linear-gradient(160deg, #1a3b6b, #0b1f3a 70%);
+      transform: rotate(-8deg);
+      z-index: 1;
+    }
+    .cover-two {
+      left: 86px;
+      bottom: 28px;
+      background: linear-gradient(160deg, #3d2a12, #1a130b 72%);
+      transform: rotate(4deg);
+      z-index: 2;
+    }
+    .cover-three {
+      right: 8px;
+      bottom: 8px;
+      background: linear-gradient(160deg, #24506d, #102433);
+      transform: rotate(11deg);
+      z-index: 3;
+    }
+
+    section { padding: 4.2rem 0; }
+    .section-head { text-align: center; margin-bottom: 2.2rem; }
+
+    /* Featured books */
+    .books { background: var(--cream); }
+    .book-grid {
+      display: grid;
+      gap: 1.2rem;
+    }
+    .book {
+      background: var(--white);
+      border: 1px solid rgba(11, 31, 58, 0.06);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.2rem 1.35rem;
+      box-shadow: 0 8px 24px rgba(11, 31, 58, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .book-cover {
+      aspect-ratio: 3 / 4;
+      border-radius: 10px;
+      padding: 1.4rem 1.15rem;
+      color: var(--cream);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .book-cover::after {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 10px;
+      background: linear-gradient(90deg, rgba(0,0,0,0.28), transparent);
+    }
+    .book-cover .series {
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+    .book-cover .title {
+      font-family: var(--serif);
+      font-size: 1.55rem;
+      line-height: 1.15;
+      margin: 0.4rem 0 0;
+    }
+    .book-cover .author {
+      margin-top: auto;
+      font-size: 0.82rem;
+      opacity: 0.85;
+    }
+    .cover-hfr { background: linear-gradient(165deg, #1e4a7a, #0b1f3a 68%); }
+    .cover-cpm { background: linear-gradient(165deg, #4a3418, #21160c 70%); }
+    .cover-next { background: linear-gradient(165deg, #2a5d62, #0e2a2e 72%); }
+    .book h3 a {
+      color: var(--navy);
+      text-decoration: none;
+    }
+    .book h3 a:hover { color: var(--gold-deep); }
+    .book p {
+      margin: 0 0 0.4rem;
+      color: var(--muted);
+      font-size: 0.98rem;
+      flex: 1;
+    }
+
+    /* Services */
+    .services { background: var(--cream-dark); }
+    .service-grid {
+      display: grid;
+      gap: 1.15rem;
+    }
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.35rem 1.6rem;
+      border: 1px solid rgba(11, 31, 58, 0.06);
+      box-shadow: 0 10px 28px rgba(11, 31, 58, 0.05);
+    }
+    .icon-mark {
+      width: 2.6rem;
+      height: 2.6rem;
+      border-radius: 0.8rem;
+      display: grid;
+      place-items: center;
+      margin-bottom: 1rem;
+      background: var(--navy);
+      color: var(--gold);
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+    .card p { margin: 0 0 1rem; color: var(--muted); }
+    .card ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      color: var(--ink);
+      font-size: 0.95rem;
+    }
+    .card li {
+      padding: 0.28rem 0 0.28rem 1.1rem;
+      position: relative;
+    }
+    .card li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.75rem;
+      width: 0.45rem;
+      height: 0.45rem;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    /* About */
+    .about { background: var(--cream); }
+    .about-panel {
+      display: grid;
+      gap: 1.5rem;
+      background: var(--navy);
+      color: var(--cream);
+      border-radius: 24px;
+      padding: 1.6rem 1.35rem 1.8rem;
+      box-shadow: var(--shadow);
+    }
+    .portrait {
+      aspect-ratio: 4 / 5;
+      max-width: 280px;
+      margin: 0 auto;
+      width: 100%;
+      border-radius: 16px;
+      background:
+        linear-gradient(180deg, rgba(196, 162, 101, 0.12), transparent 40%),
+        repeating-linear-gradient(135deg, #16325a 0 12px, #0f2748 12px 24px);
+      border: 1px solid rgba(196, 162, 101, 0.35);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1rem;
+    }
+    .portrait span {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+    }
+    .about-copy h2,
+    .about-copy p { color: rgba(246, 240, 228, 0.9); }
+    .about-copy h2 { color: var(--cream); }
+    .about-copy .eyebrow { color: var(--gold-bright); }
+    .creds {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 0.9rem 0 1rem;
+    }
+    .creds li {
+      list-style: none;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(196, 162, 101, 0.45);
+      color: var(--gold-bright);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .creds { padding: 0; }
+    .about-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.2rem; }
+
+    /* Footer */
+    .site-footer {
+      background: var(--navy-deep);
+      color: rgba(246, 240, 228, 0.78);
+      padding: 2.4rem 0 1.6rem;
+      border-top: 1px solid rgba(196, 162, 101, 0.28);
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.2rem;
+      margin: 0.6rem 0 1.3rem;
+      padding: 0;
+      list-style: none;
+    }
+    .footer-links a {
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    .footer-links a:hover { color: var(--gold-bright); }
+    .copyright {
+      margin: 0;
+      color: rgba(246, 240, 228, 0.55);
+      font-size: 0.88rem;
+    }
+
+    @media (min-width: 768px) {
+      .nav-toggle { display: none; }
+      .nav-links {
+        display: flex;
+        position: static;
+        flex-direction: row;
+        align-items: center;
+        gap: 0.2rem 1.1rem;
+        padding: 0;
+        background: transparent;
+        border: 0;
+        min-height: 0;
+        box-shadow: none;
+      }
+      #nav-toggle:checked ~ .nav-links {
+        min-height: 0;
+        box-shadow: none;
+      }
+      .nav-links a { padding: 0.35rem 0; }
+      .hero { padding: 5rem 0 5.5rem; }
+      .hero-stage { display: flex; }
+      .hero-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+        align-items: center;
+      }
+      .book-grid,
+      .service-grid { grid-template-columns: repeat(3, 1fr); }
+      .about-panel {
+        grid-template-columns: 0.8fr 1.2fr;
+        align-items: center;
+        padding: 2.2rem 2.2rem 2.3rem;
+      }
+      .portrait { margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a class="logo" href="#top">EngenderBooks <span>Press</span></a>
+      <input id="nav-toggle" type="checkbox">
+      <label class="nav-toggle" for="nav-toggle" aria-label="Open menu"><span></span></label>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#featured">Books</a>
+        <a href="#services">Services</a>
+        <a href="#about">Publisher</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Professional book publishing</p>
+          <h1>Bring Your Book to Life</h1>
+          <p class="sub">A specialist press for engineers and technical authors. We edit, design, and launch books that belong on the jobsite — not just the bookshelf.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#contact">Publish My Book</a>
+            <a class="btn btn-ghost" href="#services">Explore Services</a>
+          </div>
+          <p class="hero-note">Led by Saleh Omeir, PMP, PMI-RMP · Technical nonfiction, print &amp; ebook</p>
+        </div>
+        <div class="hero-stage" aria-hidden="true">
+          <div class="book-stack">
+            <article class="cover-card cover-one"><small>Field manual</small><strong>Hired for Results</strong></article>
+            <article class="cover-card cover-two"><small>Scheduling</small><strong>Construction CPM</strong></article>
+            <article class="cover-card cover-three"><small>Forthcoming</small><strong>Technical Leadership</strong></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="books" id="featured">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Catalog</p>
+          <h2>Featured Books</h2>
+          <p class="lede">Practical titles for people who deliver work under a schedule, a spec, and a budget.</p>
+        </div>
+        <div class="book-grid">
+          <article class="book">
+            <div class="book-cover cover-hfr" aria-hidden="true">
+              <p class="series">Project leadership</p>
+              <p class="title">HIRED FOR RESULTS</p>
+              <p class="author">Saleh Omeir, PMP, PMI-RMP</p>
+            </div>
+            <h3><a href="#contact">HIRED FOR RESULTS</a></h3>
+            <p>Practical project management for engineers — 28 field-tested lessons for technical leaders who have to finish the job.</p>
+            <a class="btn btn-navy btn-block" href="#contact">Buy Now</a>
+          </article>
+          <article class="book">
+            <div class="book-cover cover-cpm" aria-hidden="true">
+              <p class="series">Scheduling</p>
+              <p class="title">Construction CPM Scheduling</p>
+              <p class="author">From theory to software</p>
+            </div>
+            <h3><a href="#contact">Construction CPM Scheduling</a></h3>
+            <p>Build the network by hand, then prove it in Microsoft Project. Critical path, float, and a schedule the field can actually use.</p>
+            <a class="btn btn-navy btn-block" href="#contact">Buy Now</a>
+          </article>
+          <article class="book">
+            <div class="book-cover cover-next" aria-hidden="true">
+              <p class="series">Forthcoming</p>
+              <p class="title">Technical Leadership</p>
+              <p class="author">Placeholder cover</p>
+            </div>
+            <h3><a href="#contact">Technical Leadership</a></h3>
+            <p>A forthcoming title on judgment, risk, and leading specialists. Cover placeholder for the third catalog slot.</p>
+            <a class="btn btn-navy btn-block" href="#contact">Buy Now</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">For authors</p>
+          <h2>Publishing Services</h2>
+          <p class="lede">Bring a professional manuscript to print without flattening the expertise that makes it worth publishing.</p>
+        </div>
+        <div class="service-grid">
+          <article class="card">
+            <div class="icon-mark" aria-hidden="true">Ed</div>
+            <h3>Editing &amp; Proofreading</h3>
+            <p>Developmental and line editing for professional nonfiction, with technical accuracy as the first test.</p>
+            <ul>
+              <li>Structure, argument, and chapter flow</li>
+              <li>Plain language without dumbing down</li>
+              <li>Proofreading to press standard</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="icon-mark" aria-hidden="true">Fm</div>
+            <h3>Book Formatting</h3>
+            <p>Print and ebook interiors that meet bookstore and library presentation — figures, TOC, and complete metadata.</p>
+            <ul>
+              <li>Print and reflowable ebook layouts</li>
+              <li>Tables, drawings, and captions</li>
+              <li>Cover and bibliographic guidance</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="icon-mark" aria-hidden="true">Mk</div>
+            <h3>Book Marketing</h3>
+            <p>Retailer presence and on-site resources that match what is between the covers — not recycled launch slogans.</p>
+            <ul>
+              <li>Sample chapters and companion tools</li>
+              <li>Retailer and metadata setup</li>
+              <li>Quizzes, landing pages, and launch copy</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="wrap">
+        <div class="about-panel" id="contact">
+          <div class="portrait" role="img" aria-label="Portrait placeholder for Saleh Omeir">
+            <span>Founder &amp; publisher</span>
+          </div>
+          <div class="about-copy">
+            <p class="eyebrow">About the publisher</p>
+            <h2>Saleh Omeir, PMP, PMI-RMP</h2>
+            <ul class="creds">
+              <li>PMP</li>
+              <li>PMI-RMP</li>
+              <li>Electrical engineer</li>
+              <li>20+ years in delivery</li>
+            </ul>
+            <p>EngenderBooks exists to close the gap between theory and the jobsite. Saleh Omeir is an electrical engineer and project professional who has delivered work across technology, telecommunications, construction, and infrastructure. He founded the press so technical authors can publish to the same bar he holds his own titles to — honest scope, usable methods, and respect for the reader’s Monday morning.</p>
+            <div class="about-actions">
+              <a class="btn btn-gold" href="mailto:info@engenderbooks.com">Publish My Book</a>
+              <a class="btn btn-ghost" href="#services">Explore Services</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <a class="logo" href="#top">EngenderBooks <span>Press</span></a>
+      <ul class="footer-links">
+        <li><a href="https://engenderbooks.com/privacy-policy/">Privacy Policy</a></li>
+        <li><a href="https://engenderbooks.com/terms-of-service/">Terms of Service</a></li>
+        <li><a href="https://engenderbooks.com/about-us/">About Us</a></li>
+        <li><a href="https://engenderbooks.com/contact/">Contact</a></li>
+      </ul>
+      <p class="copyright">© 2026 EngenderBooks. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
