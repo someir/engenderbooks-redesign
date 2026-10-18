@@ -2,6 +2,10 @@
 
 ### 2026-10-18
 
+- About Us (941) typography matches About the Author (plain theme headings/body). See `audit/about-us-update.md`.
+- Rank Math title/description/keyword set on posts 698, 692, and 710. See `audit/post-seo.md`.
+- Single blog posts append a HIRED FOR RESULTS CTA banner (Code Snippet 12). Pages are excluded. See `audit/post-book-cta.md`.
+- Header `wp_navigation` 294 rebuilt with nested About / Books & Services / HFR / quizzes. Existing page URLs only. See `audit/menu-hierarchy.md`.
 - WPForms restored sitewide: Code Snippet 11 no longer deregisters `jquery-migrate` on every page. Homepage-only dequeues unchanged. Page 125 slug set to `self-assessment-ch-8`. See `audit/wpforms-investigation.md`.
 
 ### 2026-10-17

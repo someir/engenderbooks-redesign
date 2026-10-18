@@ -35,6 +35,10 @@ python3 code/apply_homepage_layout_fixes.py
 python3 code/apply_adsense_dedup.py
 python3 code/apply_mobile_perf.py
 python3 code/apply_batch_audit.py
+python3 code/apply_menu_hierarchy.py
+python3 code/apply_post_book_cta.py
+python3 code/apply_post_seo.py
+python3 code/apply_about_us.py
 ```
 
 Homepage rollback:
