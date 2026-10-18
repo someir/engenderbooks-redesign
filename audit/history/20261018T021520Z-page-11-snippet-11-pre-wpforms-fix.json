@@ -1,0 +1,37 @@
+{
+  "action": "snippet_11_pre_wpforms_fix",
+  "timestamp": "2026-10-18T02:15:20.727543+00:00",
+  "before": {
+    "id": 11,
+    "name": "EngenderBooks mobile performance",
+    "desc": "Homepage: dequeue unused JS/CSS, font-display:swap, defer theme CSS.",
+    "code": "add_filter( 'wp_get_global_stylesheet', function ( $css ) {\n\tif ( ! is_string( $css ) ) {\n\t\treturn $css;\n\t}\n\treturn str_replace( 'font-display:fallback', 'font-display:swap', $css );\n} );\n\nadd_action( 'wp_head', function () {\n\t$platypi = esc_url( get_theme_file_uri( 'assets/fonts/platypi/Platypi-VariableFont_wght.woff2' ) );\n\t$platypi_i = esc_url( get_theme_file_uri( 'assets/fonts/platypi/Platypi-Italic-VariableFont_wght.woff2' ) );\n\t$ysabeau = esc_url( get_theme_file_uri( 'assets/fonts/ysabeau-office/YsabeauOffice-VariableFont_wght.woff2' ) );\n\t$ysabeau_i = esc_url( get_theme_file_uri( 'assets/fonts/ysabeau-office/YsabeauOffice-Italic-VariableFont_wght.woff2' ) );\n\techo '<style id=\"eb-font-display-swap\">@font-face{font-family:Platypi;font-style:normal;font-weight:300 800;font-display:swap;src:url(\"' . $platypi . '\") format(\"woff2\")}@font-face{font-family:Platypi;font-style:italic;font-weight:300 800;font-display:swap;src:url(\"' . $platypi_i . '\") format(\"woff2\")}@font-face{font-family:\"Ysabeau Office\";font-style:normal;font-weight:100 900;font-display:swap;src:url(\"' . $ysabeau . '\") format(\"woff2\")}@font-face{font-family:\"Ysabeau Office\";font-style:italic;font-weight:100 900;font-display:swap;src:url(\"' . $ysabeau_i . '\") format(\"woff2\")}</style>' . \"\\n\";\n}, 1 );\n\nadd_action( 'template_redirect', function () {\n\tob_start( static function ( $html ) {\n\t\tif ( ! is_string( $html ) ) {\n\t\t\treturn $html;\n\t\t}\n\t\treturn str_ireplace( 'font-display:fallback', 'font-display:swap', $html );\n\t} );\n}, 1 );\n\nadd_action( 'wp_enqueue_scripts', function () {\n\tif ( is_admin() ) {\n\t\treturn;\n\t}\n\twp_dequeue_script( 'jquery-migrate' );\n\twp_deregister_script( 'jquery-migrate' );\n\n\tif ( ! is_front_page() && ! is_page( 8 ) ) {\n\t\treturn;\n\t}\n\n\tforeach ( array(\n\t\t'contact-form-7',\n\t\t'swv',\n\t\t'wpcf7-recaptcha',\n\t\t'wpforms',\n\t\t'wpforms-modern',\n\t\t'wpforms-lite',\n\t\t'googlesitekit-events-provider-contact-form-7',\n\t\t'googlesitekit-events-provider-wpforms',\n\t\t'wordfence-ls',\n\t\t'wordfence-ls-admin',\n\t\t'jquery',\n\t\t'jquery-core',\n\t\t'jquery-migrate',\n\t) as $handle ) {\n\t\twp_dequeue_script( $handle );\n\t\twp_deregister_script( $handle );\n\t}\n\n\tforeach ( array( 'contact-form-7', 'wpforms-full', 'wpforms-modern', 'wpforms' ) as $handle ) {\n\t\twp_dequeue_style( $handle );\n\t\twp_deregister_style( $handle );\n\t}\n}, 999 );\n\nadd_action( 'init', function () {\n\tif ( get_option( 'eb_perf_cache_cleared_v2' ) ) {\n\t\treturn;\n\t}\n\tif ( function_exists( 'wp_cache_clear_cache' ) ) {\n\t\twp_cache_clear_cache();\n\t}\n\tif ( function_exists( 'wp_cache_post_change' ) ) {\n\t\twp_cache_post_change( 8 );\n\t}\n\tupdate_option( 'eb_perf_cache_cleared_v2', 1, false );\n}, 1 );\n\nadd_filter( 'style_loader_tag', function ( $html, $handle ) {\n\tif ( ! is_front_page() && ! is_page( 8 ) ) {\n\t\treturn $html;\n\t}\n\tif ( 'twentytwentyfive-style' !== $handle && 'contact-form-7' !== $handle ) {\n\t\treturn $html;\n\t}\n\tif ( false !== strpos( $html, 'onload=' ) ) {\n\t\treturn $html;\n\t}\n\t$html = preg_replace( '/\\s+media=([\\'\"])[^\\'\"]*\\1/', '', $html, 1 );\n\t$html = preg_replace( '/rel=([\\'\"])stylesheet\\1/', 'rel=\"stylesheet\" media=\"print\" onload=\"this.media=\\'all\\'\"', $html, 1 );\n\treturn $html;\n}, 10, 2 );",
+    "tags": [
+      "performance",
+      "mobile"
+    ],
+    "scope": "front-end",
+    "condition_id": 0,
+    "active": true,
+    "trashed": false,
+    "locked": false,
+    "priority": 1,
+    "network": false,
+    "shared_network": false,
+    "modified": "2026-10-17T05:15:52+00:00",
+    "last_active": "0",
+    "code_error": null,
+    "code_error_trace": null,
+    "created_by": {
+      "id": 1,
+      "display_name": "EB Admin",
+      "avatar_url": "https://secure.gravatar.com/avatar/4fa36dc7fa46cf70cf318ceece59f6bab9de3360783bb8f09a7d9099bfed90d3?s=32&d=wavatar&r=g"
+    },
+    "updated_by": {
+      "id": 1,
+      "display_name": "EB Admin",
+      "avatar_url": "https://secure.gravatar.com/avatar/4fa36dc7fa46cf70cf318ceece59f6bab9de3360783bb8f09a7d9099bfed90d3?s=32&d=wavatar&r=g"
+    }
+  },
+  "restore": "PUT /wp-json/code-snippets/v1/snippets/11 with before.code"
+}

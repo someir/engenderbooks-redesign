@@ -59,8 +59,6 @@ add_action( 'wp_enqueue_scripts', function () {
 	if ( is_admin() ) {
 		return;
 	}
-	wp_dequeue_script( 'jquery-migrate' );
-	wp_deregister_script( 'jquery-migrate' );
 
 	if ( ! is_front_page() && ! is_page( 8 ) ) {
 		return;
